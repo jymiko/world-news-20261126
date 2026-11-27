@@ -3,8 +3,8 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spaceArt, tradeArt } from './illustrations.mjs';
-import { banksArt, conflictArt, mapAndSportArt, societyArt } from './illustrations-extra.mjs';
+import { paradeStormScene, spaceIssScene, tradeScene } from './scenes-top.mjs';
+import { africaAsiaScene, banksUkScene, conflictScene, sportChessScene, worldMap9 } from './scenes-bottom.mjs';
 import { broadsheetCss } from './layout-css.mjs';
 
 const rootDir = fileURLToPath(new URL('..', import.meta.url));
@@ -21,105 +21,117 @@ const html = `<!doctype html>
   <div class="page">
     <header class="masthead">
       <div class="mast-top">
-        <span><span class="badge-edition">WORLD BRIEFING</span> &nbsp; ONE DAY · SIX REGIONS · VERIFIED DISPATCHES</span>
-        <span>AMERICAS · EUROPE · MIDDLE EAST · ASIA-PACIFIC · ORBIT</span>
+        <span><span class="badge-edition">GLOBAL EDITION</span> &nbsp; ONE DAY'S WORLD NEWS · 8 STORY BEATS</span>
+        <span>AMERICAS · EUROPE · MIDEAST · AFRICA · ASIA-PACIFIC · ORBIT</span>
       </div>
       <div class="mast-title">
         <h1>THE WORLD DISPATCH</h1>
         <span class="mast-date">THURSDAY · 26 NOVEMBER 2026</span>
       </div>
-      <div class="ticker">
-        <span>US TARIFFS: <b class="warn">14 PARTNERS (15%–40%)</b></span>
-        <span>US Q3 GDP: <b class="up">+4.3% REVISED</b></span>
-        <span>BANK OF KOREA: <b class="warn">3.25% (▲25bp)</b></span>
-        <span>UK NET MIGRATION: <b class="up">77,000 (1997 LOW)</b></span>
-        <span>ASIAN STOCKS: <b class="up">NIKKEI &amp; KOSPI REBOUND</b></span>
+      <div class="utc-strip">
+        <span>TARIFFS <b>14 PARTNERS</b></span>
+        <span>US GDP <b>+4.3%</b></span>
+        <span>BOK <b>3.25%</b></span>
+        <span>UK MIGRATION <b>77,000</b></span>
+        <span>ELECTRON <b>#101</b></span>
+        <span>CHESS <b>1.5–1.5</b></span>
+        <span>EAGLES <b>39–38</b></span>
       </div>
     </header>
 
-    <section class="row-lead">
-      <article class="lead-box">
+    <section class="row-top3">
+      <article class="card">
         <div>
-          <div class="kicker">① GLOBAL TRADE &amp; MACRO · WASHINGTON · BEIJING · BRUSSELS · TOKYO</div>
-          <h2 class="hl-xl">US Unveils Tariffs on 14 Partners; China &amp; Japan Push Back</h2>
-          <p class="deck">Fresh Section 301 duties add 20%–40% on Chinese goods and a 15% baseline on EU imports over industrial overcapacity, colliding with revised 4.3% US GDP and sticky 3.3% Core PCE.</p>
+          <div class="kicker">① GLOBAL TRADE · US · CHINA · EU · JAPAN · INDIA</div>
+          <h2 class="hl-lg">US Proposes 15%–40% Tariffs on 14 Partners; Asia &amp; EU Push Back</h2>
+          <p class="deck">Fresh Section 301 duties target industrial overcapacity as Tokyo, Beijing and New Delhi respond, colliding with revised +4.3% US Q3 GDP and 3.3% Core PCE.</p>
         </div>
-        ${tradeArt}
-        <div class="hook">Read deeper: Why booming 4.3% growth and new tariff walls are forcing traders to rethink 2027 rate cuts.</div>
+        ${tradeScene}
+        <div class="hook">Hotter US growth + broad tariff walls reshape 2027 rate and supply-chain bets.</div>
       </article>
 
-      <article class="space-box">
+      <article class="card">
         <div>
-          <div class="kicker">② ORBITAL FRONTIER · ISS · MAHIA NZ · LOW EARTH ORBIT</div>
-          <h2 class="hl-lg">Progress 97 Docks at ISS &amp; Rocket Lab Hits #101 Amid 1M-Sat AI Clash</h2>
-          <p class="deck">Three tons of cargo arrive for Expedition 75 and Electron launches its 101st mission, as astronomers protest SpaceX's newly cleared 1M-satellite "Starmind" orbital AI compute fleet.</p>
+          <div class="kicker" style="color:#1B2D42">② US EAST COAST · NEW YORK STORM</div>
+          <h3 class="hl-md">Nor'easter Postpones 100th Macy's Parade to Saturday</h3>
+          <p class="deck">Fierce holiday gales ground giant balloons in Manhattan for the centenary march and knock out power to hundreds of thousands.</p>
         </div>
-        ${spaceArt}
-        <div class="hook">Solar AI data centers in space promise boundless compute—at the risk of crowded skies.</div>
+        ${paradeStormScene}
+        <div class="hook" style="border-left-color:#1B2D42">A rare centenary weather delay disrupts peak US holiday travel.</div>
+      </article>
+
+      <article class="card-dark">
+        <div>
+          <div class="kicker">③ SPACEFLIGHT · ORBIT &amp; NEW ZEALAND</div>
+          <h3 class="hl-md">Progress 97 Docks at ISS; Rocket Lab Launches 101st Electron</h3>
+          <p class="deck">Three tons of supplies reach Expedition 75 in orbit as Mahia's "Night Owls Never Sleep" flight deploys a Synspective radar satellite.</p>
+        </div>
+        ${spaceIssScene}
+        <div class="hook">Two hemispheres log back-to-back orbital cargo and commercial SAR milestones.</div>
       </article>
     </section>
 
-    <section class="row-three">
-      <article class="col">
+    <section class="row-mid3">
+      <article class="card">
         <div>
-          <div class="kicker" style="color:#17406D">③ CENTRAL BANKS · EU &amp; SEOUL</div>
-          <h3 class="hl-md">EU Picks Hernández de Cos for ECB; Korea Hikes to 3.25%</h3>
-          <p class="deck">EU leaders tap Spain's ex-central bank chief to succeed Lagarde in Feb 2027, while Seoul lifts rates on surging AI chip exports.</p>
+          <div class="kicker" style="color:#17406D">④ EUROPE, UK &amp; KOREA · POLICY &amp; VISAS</div>
+          <h3 class="hl-md">EU Taps De Cos for ECB; Korea Hikes to 3.25%; UK Migration 77k</h3>
+          <p class="deck">Spain's Pablo Hernández de Cos will succeed Lagarde in 2027; Seoul lifts rates on AI chip exports while tighter visas slash UK net migration 60%+.</p>
         </div>
-        ${banksArt}
-        <div class="hook" style="border-left-color:#17406D">Korea upgrades 2026 GDP growth to 3.9% as semiconductor demand surges.</div>
+        ${banksUkScene}
+        <div class="hook" style="border-left-color:#17406D">Diverging central banks and Britain's lowest migration since 1997 redraw policy.</div>
       </article>
 
-      <article class="col">
+      <article class="card">
         <div>
-          <div class="kicker">④ SECURITY · YEMEN &amp; UKRAINE</div>
-          <h3 class="hl-md">Saudi Coalition Strikes Yemen; Kyiv Warns of Grid Blitz</h3>
-          <p class="deck">Intensive airstrikes hit Sanaa, Hodeidah and Taiz amid Gulf drone clashes, while Zelenskyy warns Russia readies major energy-grid attacks.</p>
+          <div class="kicker">⑤ CONFLICT · YEMEN &amp; UKRAINE</div>
+          <h3 class="hl-md">Saudi Coalition Strikes Yemen; Kyiv Warns of Winter Grid Blitz</h3>
+          <p class="deck">Airstrikes hit Sanaa, Hodeidah and Taiz amid cross-border drone fire, while Zelenskyy warns Russia is preparing major attacks on power infrastructure.</p>
         </div>
-        ${conflictArt}
-        <div class="hook">Critical power grids and Red Sea fuel infrastructure face simultaneous escalation.</div>
+        ${conflictScene}
+        <div class="hook">Energy corridors from the Red Sea to Eastern Europe face heightened winter risk.</div>
       </article>
 
-      <article class="col">
+      <article class="card">
         <div>
-          <div class="kicker" style="color:#17594A">⑤ SOCIETY &amp; CLIMATE · UK &amp; GLOBAL</div>
-          <h3 class="hl-md">UK Net Migration Plunges to 77k; Banks Lag on Clean Power</h3>
-          <p class="deck">Stricter visas cut UK net migration over 60% to a post-1997 low, while a study finds 65 top banks lend just $0.72 green per $1 fossil.</p>
+          <div class="kicker" style="color:#17594A">⑥⑦ AFRICA, SOUTH ASIA &amp; AMERICAS</div>
+          <h3 class="hl-md">Uganda Tests mRNA Ebola Shot; Banks Lag on Post-COP31 Finance</h3>
+          <p class="deck">Kampala starts Africa's first Bundibugyo mRNA trial and South Africa opens Vaal Dam (&gt;113%), as India wins $1.5B green backing and Argentina slips into recession.</p>
         </div>
-        ${societyArt}
-        <div class="hook" style="border-left-color:#17594A">Post-COP31 scrutiny intensifies as bank fossil lending still outpaces renewables.</div>
+        ${africaAsiaScene}
+        <div class="hook" style="border-left-color:#17594A">Study: 65 top global banks still lend just $0.72 to clean energy per $1 for fossil fuels.</div>
       </article>
     </section>
 
     <section class="row-bottom">
       <div class="map-panel">
         <div>
-          <div class="kicker" style="color:#182028">GLOBAL DATELINE · WHERE 26 NOVEMBER UNFOLDED</div>
-          <h3 class="hl-md">Six Stories Shaping Every Time Zone</h3>
+          <div class="kicker" style="color:#182028">GLOBAL DATELINE · 8 STORY BEATS MAPPED ON 26 NOVEMBER 2026</div>
+          <h3 class="hl-md">Where Thursday's Stories Unfolded</h3>
         </div>
-        ${mapAndSportArt.map}
+        ${worldMap9}
       </div>
 
       <article class="sport-panel">
         <div>
-          <div class="kicker" style="color:#17594A">⑥ WORLD SPORT · MELBOURNE · DALLAS · DETROIT</div>
-          <h3 class="hl-md">Sinner Ruled Out of Australian Open; Eagles Stage Historic 21-Pt Rally</h3>
-          <p class="deck">World No. 2 Jannik Sinner will miss January's Grand Slam in Melbourne following knee surgery in Finland, while Philadelphia stuns Dallas 39–38 on a 59-yard kick with 0:02 left.</p>
+          <div class="kicker" style="color:#17594A">⑧ WORLD SPORT &amp; CHESS · GENEVA · MELBOURNE · DALLAS</div>
+          <h3 class="hl-md">Gukesh–Sindarov Level at 1.5; Sinner Misses Aus Open; Eagles Rally 21 Pts</h3>
+          <p class="deck">Defending champion D. Gukesh holds Game 3 in a 60-move Geneva battle; World No. 2 Jannik Sinner is ruled out of January's Australian Open after knee surgery; Philadelphia stuns Dallas 39–38 on a 59-yard kick.</p>
         </div>
-        ${mapAndSportArt.sport}
-        <div class="hook" style="border-left-color:#17594A">Largest comeback in NFL Thanksgiving history caps a dramatic tripleheader alongside Chicago's 39–35 win.</div>
+        ${sportChessScene}
+        <div class="hook" style="border-left-color:#17594A">From five-hour championship chess in Switzerland to the largest comeback in NFL Thanksgiving history.</div>
       </article>
     </section>
 
     <footer class="footer">
-      <span>26 NOVEMBER 2026 · GLOBAL NEWS IN ONE IMAGE</span>
-      <span>TRADE · SPACE &amp; AI · MONETARY POLICY · SECURITY · DEMOGRAPHICS &amp; CLIMATE · SPORT</span>
+      <span>THURSDAY 26 NOVEMBER 2026 (4TH THU OF NOV · POST-COP31 · FIDE WCC GAME 3)</span>
+      <span>GLOBAL SUMMARY · 8 STORY BEATS · EVENTS OF 26 NOV 2026</span>
     </footer>
   </div>
 </body>
 </html>`;
 
-const tmp = mkdtempSync(join(tmpdir(), 'news26-'));
+const tmp = mkdtempSync(join(tmpdir(), 'news26-v2-'));
 const htmlFile = join(tmp, 'index.html');
 const rawShot = join(tmp, 'raw.png');
 writeFileSync(htmlFile, html, 'utf8');
@@ -138,17 +150,15 @@ execFileSync(chrome, [
 execFileSync('python3', [
   '-c',
   `
-import sys
+import os, sys
 from PIL import Image, ImageFilter
-im = Image.open(sys.argv[1]).convert("RGB")
-im = im.crop((0, 0, 2048, 2048))
+im = Image.open(sys.argv[1]).convert("RGB").crop((0, 0, 2048, 2048))
 im1024 = im.resize((1024, 1024), Image.Resampling.LANCZOS)
-im1024 = im1024.filter(ImageFilter.UnsharpMask(radius=0.8, percent=65, threshold=2))
-q = im1024.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
-q.save(sys.argv[2], format="PNG", optimize=True)
-import os
-if os.path.getsize(sys.argv[2]) > 1000000:
-    im1024.save(sys.argv[2], format="JPEG", quality=92, optimize=True)
+im1024 = im1024.filter(ImageFilter.UnsharpMask(radius=0.75, percent=55, threshold=2))
+im1024.save(sys.argv[2], format="PNG", optimize=True, compress_level=9)
+if os.path.getsize(sys.argv[2]) > 980000:
+    q = im1024.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+    q.save(sys.argv[2], format="PNG", optimize=True, compress_level=9)
 if sys.argv[3]:
     im1024.resize((300, 300), Image.Resampling.LANCZOS).save(sys.argv[3], format="PNG", optimize=True)
 print("Saved:", sys.argv[2], "bytes:", os.path.getsize(sys.argv[2]), "size:", Image.open(sys.argv[2]).size)
